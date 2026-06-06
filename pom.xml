@@ -15,11 +15,26 @@
         256-bit session key from the CPace transcript. Elligator2 hash-to-curve over
         Curve25519 with X25519 scalar multiplication via the JDK XDH provider.
         No third-party runtime dependencies — JDK only.</description>
+    <url>https://github.com/publicocean0/crypto-cpace</url>
+
+    <scm>
+        <connection>scm:git:https://github.com/publicocean0/crypto-cpace.git</connection>
+        <developerConnection>scm:git:git@github.com:publicocean0/crypto-cpace.git</developerConnection>
+        <url>https://github.com/publicocean0/crypto-cpace</url>
+    </scm>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/publicocean0/crypto-cpace</url>
+        </repository>
+    </distributionManagement>
 
     <dependencies>
         <dependency>
@@ -36,6 +51,19 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
